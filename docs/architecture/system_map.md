@@ -119,7 +119,7 @@ Controllers issue raw spatial SQL (`ST_AsGeoJSON`, `ST_Distance_Sphere`) against
 
 | Module | Routes | Controllers | Pages (`resources/js/Pages/`) | Doc |
 |---|---|---|---|---|
-| Home portal | `/` | HomeController | Home.tsx | — |
+| Home portal | `/` | HomeController, `app/Support/OnThisDay.php` | Home.tsx | — |
 | Polls / Tier list | `/polls/*`, `/tierlist*`, `/admin/polls`, `/api/v1/polls*` | PollController, CandidateController, CandidateGroupController, Api\V1\VotingDataController | Polls/, TierList/, Admin/Polls/ | [reference/api.md](../reference/api.md#5-polls--tier-list-voting-api-apiv1polls) |
 | Transit | `/transit*`, `/admin/transit` (canonical; `/transit/admin` kept for backwards compatibility), `/api/v1/transit/*` | TransitAdminController, TransitStudioController, Api\V1\TransitController | Transit/ | [modules/transit.md](../modules/transit.md), [reference/api.md](../reference/api.md#4-transit--transit-studio-api-apiv1transit) |
 | Mishwar (hidden places) | `/mishwar`, `/api/v1/places…`, `/my/places…` | Place*, PlaceDiscovery, PlaceEngagement controllers | Places/ | [modules/mishwar-places.md](../modules/mishwar-places.md) |

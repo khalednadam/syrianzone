@@ -2129,3 +2129,24 @@ describe('/atlas/telecom on the server', () => {
         for (const id of cited) expect(html, id).toContain(`id="${id}"`);
     });
 });
+
+describe('/ on the server', () => {
+    const event = (year: number, title: string, href: string | null) => ({
+        year,
+        title,
+        body: `نص ${title}`,
+        href,
+        sources: [{ name: `مصدر ${title}`, url: 'https://example.org/' }],
+    });
+
+    it('carries every event of the day with its source, and no strip on an empty day', async () => {
+        const events = [event(1920, 'حدث أول', null), event(2011, 'حدث ثان', '/martyrs')];
+        const html = await renderOnServer('Home', { onThisDay: events }, '/');
+        for (const { title, body } of events) {
+            for (const text of [title, body, `مصدر ${title}`]) expect(html).toContain(text);
+        }
+        expect(html).toContain('المزيد (1)');
+
+        expect(await renderOnServer('Home', { onThisDay: [] }, '/')).not.toContain('في مثل هذا اليوم');
+    });
+});
