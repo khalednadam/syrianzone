@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { Link } from '@inertiajs/react';
 import { Node } from '@/Components/brand/Node';
+import { Button } from '@/Components/ui/button';
 
 export interface OnThisDayEvent {
     year: number;
@@ -13,9 +15,9 @@ export interface OnThisDayEvent {
 const linkClass =
     'rounded-sm underline underline-offset-4 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
-function EventItem({ event }: { event: OnThisDayEvent }) {
+function EventItem({ event, hidden }: { event: OnThisDayEvent; hidden: boolean }) {
     return (
-        <li className="text-sm leading-relaxed">
+        <li hidden={hidden} className="text-sm leading-relaxed">
             <h3 className="font-semibold text-foreground">
                 <span className="tabular-nums text-primary">{event.year}</span>
                 <span aria-hidden="true"> · </span>
@@ -34,10 +36,10 @@ function EventItem({ event }: { event: OnThisDayEvent }) {
     );
 }
 
-/** «في مثل هذا اليوم»: the oldest event of the day, the others folded. Nothing on a day without events. */
+/** «في مثل هذا اليوم»: the oldest event of the day, the others behind a button below the list. Nothing on a day without events. */
 export default function OnThisDay({ events }: { events: OnThisDayEvent[] }) {
+    const [expanded, setExpanded] = useState(false);
     if (events.length === 0) return null;
-    const [firstEvent, ...otherEvents] = events;
 
     return (
         <section
@@ -51,20 +53,23 @@ export default function OnThisDay({ events }: { events: OnThisDayEvent[] }) {
                 <Node size="xs" />
                 في مثل هذا اليوم
             </h2>
-            <ul role="list">
-                <EventItem event={firstEvent} />
+            <ul id="home-on-this-day-list" role="list" className="flex flex-col gap-3">
+                {events.map((event, index) => (
+                    <EventItem key={`${event.year}-${event.title}`} event={event} hidden={!expanded && index > 0} />
+                ))}
             </ul>
-            {otherEvents.length > 0 && (
-                <details>
-                    <summary className="w-fit cursor-pointer rounded-sm py-2.5 text-xs font-semibold text-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                        {`المزيد (${otherEvents.length})`}
-                    </summary>
-                    <ul role="list" className="space-y-3 pt-1">
-                        {otherEvents.map((event) => (
-                            <EventItem key={`${event.year}-${event.title}`} event={event} />
-                        ))}
-                    </ul>
-                </details>
+            {events.length > 1 && (
+                <Button
+                    type="button"
+                    variant="link"
+                    size="sm"
+                    className="-ms-3 mt-1 text-xs"
+                    aria-expanded={expanded}
+                    aria-controls="home-on-this-day-list"
+                    onClick={() => setExpanded(!expanded)}
+                >
+                    {expanded ? 'إخفاء' : `عرض المزيد (${events.length - 1})`}
+                </Button>
             )}
         </section>
     );

@@ -2145,7 +2145,7 @@ describe('/ on the server', () => {
         for (const { title, body } of events) {
             for (const text of [title, body, `مصدر ${title}`]) expect(html).toContain(text);
         }
-        expect(html).toContain('المزيد (1)');
+        expect(html).toContain('عرض المزيد (1)');
 
         expect(await renderOnServer('Home', { onThisDay: [] }, '/')).not.toContain('في مثل هذا اليوم');
     });
